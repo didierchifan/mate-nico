@@ -97,7 +97,7 @@
     header{margin-bottom:.6rem}
     .card{padding:1rem;margin-bottom:.75rem}
     h2{margin-bottom:.55rem}
-    #sStart.active,#sEnd.active{margin:auto 0}
+    #sStart.active,#sEnd.active,#sTable.active{margin:auto 0}
     .hello{margin-bottom:.75rem;padding:.8rem 1rem}
     .opt{padding:.7rem .4rem}
     .opt .big{font-size:1.9rem}
@@ -165,11 +165,37 @@
   .record{display:inline-block;background:#FFF4CC;border-radius:.75rem;padding:.25rem .7rem;margin-top:.4rem;font-size:1.05rem}
   .tip{font-size:.95rem;color:var(--muted);text-align:center;margin-top:.5rem}
 
+  /* înmulțire */
+  #ops .opt{display:flex;align-items:center;gap:.8rem;padding:.5rem 1rem;text-align:left}
+  #ops .opt .big{width:1.6rem;text-align:center;flex:none;font-size:1.75rem}
+  #ops .opt .lbl{margin:0;font-size:1.1rem}
+  #tables{display:grid;grid-template-columns:repeat(10,1fr);gap:.5rem}
+  #tables .opt{grid-column:span 2;padding:.35rem .2rem;font-size:1.45rem;font-weight:700;line-height:1.3}
+  #tables .opt.txt{grid-column:span 5;font-size:1.05rem;font-weight:500;line-height:1.8}
+  .learn{width:100%;margin-top:.6rem;padding:.55rem}
+  #sStart .tip{margin-bottom:0}
+  .tlist{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:.5rem}
+  .tlist div{background:var(--soft);border-radius:.9rem;padding:.6rem .3rem;text-align:center;font-size:1.5rem;font-weight:600;white-space:nowrap}
+  .tlist .op{color:var(--muted)} .tlist .na{color:var(--a)} .tlist .nb{color:var(--b)}
+  .tgrid{display:grid;grid-template-columns:repeat(11,1fr);gap:.15rem;font-variant-numeric:tabular-nums}
+  .tgrid span{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:.4rem;font-size:1.05rem;font-weight:500;background:#FBF7EF}
+  .tgrid .ha,.tgrid .hb{color:#fff;font-weight:700}
+  .tgrid .ha{background:var(--a)} .tgrid .hb{background:var(--b)} .tgrid .hx{background:none;color:var(--muted)}
+  .tgrid .sq{background:var(--soft);font-weight:700}
+  /* explicația și bulinele stau una lângă alta, ca să încapă și 10 rânduri */
+  .side{display:flex;align-items:center;justify-content:center;gap:.8rem}
+  #sGame .side p{flex:1;margin:0}
+  .frame.dots{--c:.75rem;grid-template-columns:repeat(var(--n),var(--c));grid-template-rows:none;grid-auto-rows:var(--c);gap:.15rem;flex:none}
+  .frame.dots .cell.x::after{font-size:.7rem}
+  .count{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center}
+  .count span{background:#fff;border-radius:.6rem;padding:.2rem .55rem;font-size:1.15rem;font-weight:600}
+  .eq.long{gap:.4rem}
+
   /* Ecran lat (laptop, tabletă pe orizontală): exercițiul în stânga, tastatura în dreapta */
   @media (min-aspect-ratio: 5/4){
     html{font-size:clamp(13px, min(2.75vh, 1.55vw), 36px)}
     .app{max-width:min(72rem, 100%)}
-    body:has(#sStart.active) .app, body:has(#sEnd.active) .app{max-width:40rem}
+    body:has(#sStart.active) .app, body:has(#sEnd.active) .app, body:has(#sTable.active) .app{max-width:40rem}
     #sGame.active{display:grid;grid-template-columns:1.35fr 1fr;grid-template-areas:"prog prog" "card pad" "card row";grid-template-rows:auto 1fr auto;column-gap:1.5rem}
     #sGame .topbar{grid-area:prog}
     #sGame .card{grid-area:card;margin:0;display:flex;flex-direction:column;justify-content:center;min-height:22rem}
@@ -180,12 +206,15 @@
     #sGame .key.go{font-size:1.45rem}
     #sGame .key.del{font-size:1.8rem}
     .frame{--c:1.85rem}
+    .frame.dots{--c:.8rem}
+    .tgrid{max-width:min(100%,58vh);margin:0 auto}
+    .tgrid span{font-size:min(1.05rem,2.6vh)}
     body:has(#sStart.active) .app{max-width:62rem}
     #sStart.active{display:grid;grid-template-columns:1fr 1.7fr;column-gap:1rem}
-    #sStart #ops{grid-template-columns:1fr}
-    #sStart #ops .opt{display:flex;align-items:center;gap:1rem;padding:.7rem 1.2rem;text-align:left}
-    #sStart #ops .opt .lbl{margin:0;font-size:1.15rem}
-    #sStart #ops .opt .big{width:2rem;text-align:center}
+    #sStart #ops{grid-template-columns:1fr;gap:.5rem}
+    #sStart #ops .opt{gap:1rem}
+    #sStart #ops .opt .lbl{font-size:1.15rem}
+    #sStart #ops .opt .big{width:2rem}
     #sStart #levels .opt{padding:.8rem .5rem}
     #sStart .timecard{grid-column:1/-1;display:flex;align-items:center;gap:1.2rem;padding:.8rem 1.25rem}
     #sStart .timecard h2{margin:0;white-space:nowrap}
@@ -193,7 +222,7 @@
     #sStart .start,#sStart .tip,#sStart .hello{grid-column:1/-1}
     #sStart .hello{padding:.7rem 1.25rem}
     #sStart .tip{display:none}
-    #sStart #ops .opt{padding:.55rem 1.2rem}
+    #sStart #ops .opt{padding:.3rem 1.2rem}
   }
 </style>
 </head>
@@ -220,13 +249,14 @@
     </div>
     <div class="card">
       <h2>Ce exersăm azi?</h2>
-      <div class="grid3" id="ops">
+      <div class="grid2" id="ops">
         <button class="opt sel" data-op="add"><div class="big">+</div><div class="lbl">Adunări</div></button>
         <button class="opt" data-op="sub"><div class="big">−</div><div class="lbl">Scăderi</div></button>
+        <button class="opt" data-op="mul"><div class="big">×</div><div class="lbl">Înmulțiri</div></button>
         <button class="opt" data-op="mix"><div class="big">±</div><div class="lbl">Amestecat</div></button>
       </div>
     </div>
-    <div class="card">
+    <div class="card" id="lvCard">
       <h2>Alege nivelul</h2>
       <div class="grid2" id="levels">
         <button class="opt sel" data-lv="1"><div class="lbl">⭐ Nivelul 1</div><div class="sub">până la 10</div></button>
@@ -234,6 +264,11 @@
         <button class="opt" data-lv="3"><div class="lbl">⭐⭐⭐ Nivelul 3</div><div class="sub">cu trecere peste 10</div></button>
         <button class="opt" data-lv="4"><div class="lbl">🧩 Provocare</div><div class="sub">găsește numărul lipsă</div></button>
       </div>
+    </div>
+    <div class="card" id="tbCard" hidden>
+      <h2>Tabla înmulțirii cu…</h2>
+      <div id="tables"></div>
+      <button class="soft learn" id="learnBtn"></button>
     </div>
     <div class="card timecard">
       <h2>⏱️ Timp pe rundă</h2>
@@ -246,6 +281,15 @@
     </div>
     <button class="start" id="startBtn">Începe! 🚀</button>
     <p class="tip">10 exerciții pe rundă · cele greșite revin la final</p>
+  </section>
+
+  <!-- TABLA ÎNMULȚIRII -->
+  <section class="screen" id="sTable">
+    <div class="card">
+      <h2 id="tTitle"></h2>
+      <div id="tBody"></div>
+    </div>
+    <button class="start" id="tStartBtn">Începe exercițiile! 🚀</button>
   </section>
 
   <!-- GAME -->
@@ -295,7 +339,10 @@
   const rnd = (a,b) => a + Math.floor(Math.random()*(b-a+1));
   const pick = arr => arr[Math.floor(Math.random()*arr.length)];
 
-  let st = { op:"add", lv:1, sound:true, time:0 };
+  const SYM = { add:"+", sub:"−", mul:"×" };
+  const TABLES = ["1","2","3","4","5","6","7","8","9","10","all","miss"];   // "miss" = găsește numărul lipsă
+
+  let st = { op:"add", lv:1, tb:"2", sound:true, time:0 };
   let tick = null;
   let game = null;
 
@@ -359,6 +406,24 @@
     return list;
   }
 
+  function shuffle(arr){
+    for(let i=arr.length-1;i>0;i--){ const j=rnd(0,i); [arr[i],arr[j]]=[arr[j],arr[i]]; }
+    return arr;
+  }
+
+  function makeMulRound(tb){
+    const n=+tb;
+    if(n) return shuffle([1,2,3,4,5,6,7,8,9,10].map(b=>({op:"mul",a:n,b,r:n*b,hide:"r"})));
+    // fiecare pereche o singură dată (3×7 și 7×3 nu apar în aceeași rundă)
+    const all=[];
+    for(let a=2;a<=10;a++) for(let b=a;b<=10;b++) all.push([a,b]);
+    return shuffle(all).slice(0,ROUND).map(([a,b])=>{
+      if(Math.random()<.5) [a,b]=[b,a];
+      return {op:"mul",a,b,r:a*b,hide: tb==="miss" ? pick(["a","b"]) : "r"};
+    });
+  }
+  const newRound = () => st.op==="mul" ? makeMulRound(st.tb) : makeRound(st.op,st.lv);
+
   // ---------- screens ----------
   function show(id){
     document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
@@ -397,11 +462,12 @@
     $("#fb").textContent=""; $("#fb").className="feedback";
     $("#hint").className="hint"; $("#hint").innerHTML=""; $("#sGame .card").classList.remove("hinting");
     $("#hintBtn").disabled=false;
-    const sym = p.op==="add" ? "+" : "−";
+    const sym = SYM[p.op];
     const part = (name, cls) => p.hide===name
       ? `<div class="box empty" id="box"></div>`
       : `<span class="${cls}">${p[name]}</span>`;
     $("#eq").innerHTML = `${part("a","na")}<span class="op">${sym}</span>${part("b","nb")}<span class="op">=</span>${part("r","")}`;
+    $("#eq").classList.toggle("long", p.op==="mul");
   }
 
   function updateBox(){
@@ -413,7 +479,7 @@
   function press(d){
     if(!game || game.busy) return;
     sTap();
-    if(game.input.length>=2) return;
+    if(game.input.length>=(cur().op==="mul"?3:2)) return;
     if(game.input==="0") game.input="";
     game.input+=d; updateBox();
     $("#fb").textContent="";
@@ -547,11 +613,42 @@
     }
   }
 
+  // a × b: pornește de la înmulțirea cea mai ușoară și construiește restul din ea
+  function hintMul(a,b){
+    const m=[1,10,2,5,9,4,3,6,8,7].find(x=>x===a||x===b), n = m===a ? b : a;
+    const txt={
+      1:`Orice număr înmulțit cu <b>1</b> rămâne la fel.`,
+      10:`Când înmulțești cu <b>10</b>, scrii un <b>0</b> după celălalt număr.`,
+      2:`Înmulțit cu 2 înseamnă dublul: <b>${n} + ${n}</b>.`,
+      5:`Numără din 5 în 5, de <b>${n}</b> ori: <b>5, 10…</b>`,
+      9:`Ia de 10 ori: <b>10 × ${n} = ${10*n}</b>.<br>E cu un ${n} prea mult, deci <b>${10*n} − ${n}</b>.`,
+      4:`Dublează: <b>2 × ${n} = ${2*n}</b>.<br>Mai dublează o dată: <b>${2*n} + ${2*n}</b>.`,
+      3:`Dublează: <b>2 × ${n} = ${2*n}</b>.<br>Mai adaugă un ${n}: <b>${2*n} + ${n}</b>.`,
+      6:`Știi că <b>5 × ${n} = ${5*n}</b>.<br>Mai adaugă un ${n}: <b>${5*n} + ${n}</b>.`,
+      8:`Știi că <b>4 × ${n} = ${4*n}</b>.<br>Dublează: <b>${4*n} + ${4*n}</b>.`,
+      7:`Știi că <b>5 × ${n} = ${5*n}</b> și <b>2 × ${n} = ${2*n}</b>.<br>Adună-le: <b>${5*n} + ${2*n}</b>.`
+    }[m];
+    // m grupe de câte n buline; culorile arată cei doi pași din explicație
+    const groups = m===9 ? 10 : m, split = {2:1,3:2,4:2,6:5,7:5,8:4}[m] || groups;
+    const flat = groups<=n, rows = flat ? groups : n, cols = flat ? n : groups;
+    let cells="";
+    for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
+      const g = flat ? r : c;
+      cells+=`<div class="cell ${m===9&&g===9 ? "x" : g<split ? "ca" : "cb"}"></div>`;
+    }
+    return `<div class="side"><p>${txt}</p><div class="frame dots" style="--n:${cols}">${cells}</div></div>`;
+  }
+  function hintMissing(n,r){
+    let seq=""; for(let v=n;v<=r;v+=n) seq+=`<span>${v}</span>`;
+    return `<p>🔄 Numără din <b>${n}</b> în <b>${n}</b> până la <b>${r}</b>.<br>Câte numere ai spus?</p><div class="count">${seq}</div>`;
+  }
+
   function showHint(){
     if(!game) return;
     const p=cur(), h=$("#hint");
     let html="";
-    if(p.hide==="r") html=hintFor(p.a,p.op,p.b);
+    if(p.op==="mul") html = p.hide==="r" ? hintMul(p.a,p.b) : hintMissing(p.hide==="a"?p.b:p.a, p.r);
+    else if(p.hide==="r") html=hintFor(p.a,p.op,p.b);
     else {
       // missing number: turn it around
       let eqv;
@@ -578,7 +675,7 @@
     let tinfo = timeUp ? `⏰ Timpul a expirat, ${NAME}! Ai rezolvat ${first.filter(Boolean).length} din ${game.firstLen}.`
                        : `⏱️ Timp: <b>${fmt(secs)}</b>` + (game.limit ? ` din ${fmt(game.limit)}` : "");
     if(done && !game.practice){
-      const k=`mate20_best_${st.op}_${st.lv}`;
+      const k=`mate20_best_${st.op}_${st.op==="mul"?st.tb:st.lv}`;
       let best=null; try{ best=parseInt(localStorage.getItem(k)); }catch(e){}
       if(!best || secs<best){
         if(best) tinfo+=`<br><span class="record">🏆 Record nou, ${NAME}! (înainte: ${fmt(best)})</span>`;
@@ -593,9 +690,12 @@
     (game.hard||[]).forEach(p=>{const k=key(p); if(!seen.has(k)){seen.add(k); uniq.push(p);}});
     game.uniqHard=uniq;
     $("#mist").innerHTML = uniq.length ? `<div style="width:100%;color:var(--muted);font-size:15px">De repetat:</div>`+
-      uniq.map(p=>`<span class="chip">${p.a} ${p.op==="add"?"+":"−"} ${p.b} = ${p.r}</span>`).join("") : "";
+      uniq.map(p=>`<span class="chip">${p.a} ${SYM[p.op]} ${p.b} = ${p.r}</span>`).join("") : "";
     $("#practiceBtn").style.display = uniq.length ? "block":"none";
-    $("#nextLvBtn").style.display = (stars===3 && st.lv<4) ? "block":"none";
+    const mul=st.op==="mul", nextTb=TABLES[TABLES.indexOf(st.tb)+1];
+    $("#nextLvBtn").textContent = !mul ? "⬆️ Treci la nivelul următor" : +nextTb ? `⬆️ Treci la tabla cu ${nextTb}`
+      : nextTb==="all" ? "⬆️ Treci la toate tablele" : "🧩 Găsește numărul lipsă";
+    $("#nextLvBtn").style.display = (stars===3 && (mul ? nextTb : st.lv<4)) ? "block":"none";
     show("#sEnd");
     if(stars===3){ sOk(); for(let i=0;i<3;i++) setTimeout(()=>confetti($("#stars")),i*250); }
   }
@@ -628,7 +728,9 @@
       b.classList.add("sel"); cb(b.dataset[attr]); sTap();
     });
   }
-  selectGroup("#ops","op",v=>st.op=v);
+  $("#tables").innerHTML = TABLES.map(t=>`<button class="opt${+t?"":" txt"}" data-tb="${t}">${+t?t:t==="all"?"Toate tablele":"🧩 Numărul lipsă"}</button>`).join("");
+  selectGroup("#ops","op",v=>{ st.op=v; $("#lvCard").hidden = v==="mul"; $("#tbCard").hidden = v!=="mul"; });
+  selectGroup("#tables","tb",v=>{ st.tb=v; markSel(); });
   selectGroup("#levels","lv",v=>st.lv=+v);
   selectGroup("#times","t",v=>st.time=+v);
 
@@ -642,16 +744,33 @@
 
   function markSel(){
     document.querySelectorAll("#levels .opt").forEach(b=>b.classList.toggle("sel",+b.dataset.lv===st.lv));
+    document.querySelectorAll("#tables .opt").forEach(b=>b.classList.toggle("sel",b.dataset.tb===st.tb));
+    $("#learnBtn").textContent = +st.tb ? `📖 Învață tabla cu ${st.tb}` : "📖 Vezi toată tabla";
   }
+  markSel();
 
-  $("#startBtn").onclick=()=>startGame(makeRound(st.op,st.lv));
-  $("#againBtn").onclick=()=>startGame(makeRound(st.op,st.lv));
+  function showTable(){
+    const n=+st.tb, ten=[1,2,3,4,5,6,7,8,9,10];
+    $("#tTitle").textContent = n ? `Tabla înmulțirii cu ${n}` : "Tabla înmulțirii";
+    $("#tBody").className = n ? "tlist" : "tgrid";
+    $("#tBody").innerHTML = n
+      ? ten.map(k=>`<div><span class="na">${n}</span> <span class="op">×</span> <span class="nb">${k}</span> <span class="op">=</span> ${n*k}</div>`).join("")
+      : `<span class="hx">×</span>`+ten.map(k=>`<span class="hb">${k}</span>`).join("")
+        +ten.map(a=>`<span class="ha">${a}</span>`+ten.map(b=>`<span${a===b?' class="sq"':""}>${a*b}</span>`).join("")).join("");
+    show("#sTable");
+  }
+  $("#learnBtn").onclick=showTable;
+
+  ["#startBtn","#againBtn","#tStartBtn"].forEach(b=>$(b).onclick=()=>startGame(newRound()));
   $("#practiceBtn").onclick=()=>{
     const base=game.uniqHard.map(p=>({...p}));
     const list=[]; while(list.length<Math.min(ROUND, Math.max(base.length*2,5))) list.push(...base.map(p=>({...p})));
     startGame(list.slice(0, Math.min(ROUND, Math.max(base.length*2,5))).sort(()=>Math.random()-.5), true);
   };
-  $("#nextLvBtn").onclick=()=>{ st.lv=Math.min(4,st.lv+1); markSel(); startGame(makeRound(st.op,st.lv)); };
+  $("#nextLvBtn").onclick=()=>{
+    if(st.op==="mul") st.tb=TABLES[TABLES.indexOf(st.tb)+1]; else st.lv=Math.min(4,st.lv+1);
+    markSel(); startGame(newRound());
+  };
   $("#menuBtn").onclick=()=>show("#sStart");
   $("#homeBtn").onclick=()=>{ stopTimer(); if(game) game.over=true; game=null; show("#sStart"); };
   $("#hintBtn").onclick=showHint;
